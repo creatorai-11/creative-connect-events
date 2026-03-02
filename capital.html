@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Creative Connect – Redefining Lucknow's Nightlife</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@400;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { scroll-behavior: smooth; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: #050508; color: #fff; overflow-x: hidden; margin:0; }
+    h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+    .grad-text { background: linear-gradient(135deg, #a855f7, #3b82f6, #ec4899); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .grad-text-orange { background: linear-gradient(135deg, #f97316, #ec4899, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .glass { background: rgba(255,255,255,0.04); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); }
+    .glass-strong { background: rgba(255,255,255,0.06); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1px solid rgba(168,85,247,0.2); }
+    .glow-purple { box-shadow: 0 0 40px rgba(168,85,247,0.35), 0 0 80px rgba(168,85,247,0.1); }
+    .glow-blue { box-shadow: 0 0 40px rgba(59,130,246,0.3); }
+    .glow-pink { box-shadow: 0 0 40px rgba(236,72,153,0.3); }
+    @keyframes gradShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+    .animated-grad { background: linear-gradient(270deg,#a855f7,#3b82f6,#ec4899,#f97316); background-size: 400% 400%; animation: gradShift 8s ease infinite; }
+    .hero-grid { background-image: linear-gradient(rgba(168,85,247,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(168,85,247,0.06) 1px, transparent 1px); background-size: 60px 60px; }
+    @keyframes float1 { 0%,100%{transform:translateY(0) translateX(0)} 33%{transform:translateY(-30px) translateX(20px)} 66%{transform:translateY(15px) translateX(-15px)} }
+    @keyframes float2 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-40px)} }
+    .orb1 { animation: float1 8s ease-in-out infinite; }
+    .orb2 { animation: float2 6s ease-in-out infinite; }
+    .orb3 { animation: float1 10s ease-in-out infinite reverse; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.5)} }
+    .pulse-dot { animation: pulse 2s ease-in-out infinite; }
+    @keyframes borderGlow { 0%,100%{border-color:rgba(168,85,247,0.4)} 50%{border-color:rgba(59,130,246,0.7)} }
+    .neon-border { animation: borderGlow 3s ease infinite; }
+    .reveal { opacity:0; transform: translateY(40px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .reveal-left { opacity:0; transform:translateX(-40px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal-left.visible { opacity:1; transform:translateX(0); }
+    .reveal-right { opacity:0; transform:translateX(40px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal-right.visible { opacity:1; transform:translateX(0); }
+    .card-hover { transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease; cursor:pointer; }
+    .card-hover:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 30px 60px rgba(168,85,247,0.2); }
+    @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+    .shimmer { background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent); background-size: 200% 100%; animation: shimmer 3s infinite; }
+    .nav-blur { background: rgba(5,5,8,0.85); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+    input, textarea, select { background: rgba(255,255,255,0.05) !important; border: 1px solid rgba(168,85,247,0.3); color: #fff !important; outline: none; transition: border-color 0.3s, box-shadow 0.3s; font-family:'Poppins',sans-serif; }
+    input:focus, textarea:focus, select:focus { border-color: rgba(168,85,247,0.8) !important; box-shadow: 0 0 20px rgba(168,85,247,0.2); }
+    input::placeholder, textarea::placeholder { color: rgba(255,255,255,0.3); }
+    option { background:#0a0a14; color:#fff; }
+    .slider-outer { overflow: hidden; }
+    .slider-track { display:flex; gap:24px; transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94); will-change: transform; }
+    .dot { transition: all 0.3s ease; height:8px; border-radius:4px; }
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:#050508; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#a855f7,#3b82f6); border-radius:3px; }
+    .mobile-menu { transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.25,0.46,0.45,0.94); position:fixed; top:0; right:0; height:100%; width:280px; z-index:200; }
+    .mobile-menu.open { transform: translateX(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="nav-blur fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl animated-grad flex items-center justify-center font-black text-white text-sm shrink-0">TC</div>
+      <span class="font-black text-base sm:text-lg tracking-tight">The Creative <span class="grad-text">Connect</span></span>
+    </a>
+    <div class="hidden md:flex items-center gap-7 text-sm font-medium">
+      <a href="#vibe" class="text-white/60 hover:text-purple-400 transition-colors">The Vibe</a>
+      <a href="#services" class="text-white/60 hover:text-purple-400 transition-colors">Services</a>
+      <a href="#portfolio" class="text-white/60 hover:text-purple-400 transition-colors">Portfolio</a>
+      <a href="#process" class="text-white/60 hover:text-purple-400 transition-colors">Process</a>
+      <a href="#testimonials" class="text-white/60 hover:text-purple-400 transition-colors">Love</a>
+      <a href="#contact" class="px-5 py-2 rounded-full animated-grad text-white font-bold hover:opacity-90 transition-opacity">Book Now</a>
+    </div>
+    <button class="md:hidden text-white p-1" onclick="toggleMenu()">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu" class="mobile-menu glass-strong">
+  <div class="p-8 flex flex-col h-full">
+    <button onclick="toggleMenu()" class="self-end text-white/50 hover:text-white mb-8 text-2xl leading-none">✕</button>
+    <div class="flex flex-col gap-5 flex-1">
+      <a href="#vibe" onclick="toggleMenu()" class="text-white/80 hover:text-purple-400 font-medium transition-colors text-lg">The Vibe</a>
+      <a href="#services" onclick="toggleMenu()" class="text-white/80 hover:text-purple-400 font-medium transition-colors text-lg">Services</a>
+      <a href="#gomtinagar" onclick="toggleMenu()" class="text-white/80 hover:text-purple-400 font-medium transition-colors text-lg">Gomti Nagar</a>
+      <a href="#portfolio" onclick="toggleMenu()" class="text-white/80 hover:text-purple-400 font-medium transition-colors text-lg">Portfolio</a>
+      <a href="#process" onclick="toggleMenu()" class="text-white/80 hover:text-purple-400 font-medium transition-colors text-lg">Process</a>
+      <a href="#testimonials" onclick="toggleMenu()" class="text-white/80 hover:text-purple-400 font-medium transition-colors text-lg">Client Love</a>
+    </div>
+    <a href="#contact" onclick="toggleMenu()" class="mt-auto py-4 rounded-2xl animated-grad text-white font-bold text-center text-lg">Book Your Vibe ✦</a>
+  </div>
+</div>
+
+<!-- ① HERO -->
+<section class="relative min-h-screen flex items-center justify-center hero-grid overflow-hidden pt-20">
+  <div class="orb1 absolute top-1/4 left-1/4 w-96 h-96 rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(168,85,247,0.25),transparent);filter:blur(80px)"></div>
+  <div class="orb2 absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(59,130,246,0.2),transparent);filter:blur(80px)"></div>
+  <div class="orb3 absolute top-1/2 left-2/3 w-64 h-64 rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(236,72,153,0.15),transparent);filter:blur(60px)"></div>
+  <div class="relative z-10 max-w-5xl mx-auto px-6 text-center">
+    <div class="inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-sm text-purple-300 font-medium mb-8 neon-border">
+      <span class="pulse-dot w-2 h-2 bg-purple-400 rounded-full inline-block"></span>
+      Gomti Nagar's #1 Event Curator
+    </div>
+    <h1 class="text-5xl sm:text-7xl md:text-8xl font-black leading-[0.92] tracking-tight mb-6">
+      Redefining<br/><span class="grad-text">Lucknow's</span><br/>Nightlife.
+    </h1>
+    <p class="text-lg md:text-xl text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed">
+      The ultimate event experiences in the heart of Gomti Nagar —<br class="hidden sm:block"/> where luxury meets the underground pulse.
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#contact" class="group px-8 py-4 rounded-2xl animated-grad text-white font-bold text-lg glow-purple hover:scale-105 transition-transform flex items-center gap-2">
+        Book Your Vibe <span class="group-hover:translate-x-1 transition-transform">✦</span>
+      </a>
+      <a href="#portfolio" class="px-8 py-4 rounded-2xl glass border border-white/10 text-white/80 font-semibold hover:border-purple-500/40 transition-colors">
+        View Portfolio
+      </a>
+    </div>
+    <div class="mt-16 grid grid-cols-3 gap-4 max-w-md mx-auto">
+      <div class="glass rounded-2xl p-4 text-center"><div class="text-3xl font-black grad-text">200+</div><div class="text-xs text-white/50 mt-1">Events</div></div>
+      <div class="glass rounded-2xl p-4 text-center"><div class="text-3xl font-black grad-text">50K+</div><div class="text-xs text-white/50 mt-1">Guests</div></div>
+      <div class="glass rounded-2xl p-4 text-center"><div class="text-3xl font-black grad-text">5★</div><div class="text-xs text-white/50 mt-1">Rated</div></div>
+    </div>
+  </div>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/25 text-xs">
+    <span class="uppercase tracking-widest">Scroll</span>
+    <div class="w-px h-10" style="background:linear-gradient(to bottom,rgba(168,85,247,0.5),transparent)"></div>
+  </div>
+</section>
+
+<!-- ② THE VIBE -->
+<section id="vibe" class="py-24 relative overflow-hidden">
+  <div class="absolute top-0 left-0 w-1/2 h-full pointer-events-none opacity-5" style="background:radial-gradient(circle at 20% 50%,#a855f7,transparent 60%)"></div>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-14 items-center">
+      <div class="reveal-left">
+        <div class="flex items-center gap-2 text-purple-400 text-xs font-bold tracking-[0.2em] uppercase mb-4"><div class="w-8 h-px bg-purple-500"></div>Our Story</div>
+        <h2 class="text-4xl md:text-5xl font-black leading-tight mb-6">Where Luxury Meets<br/><span class="grad-text-orange">Underground Energy</span></h2>
+        <p class="text-white/60 leading-relaxed mb-5">The Creative Connect was born from a single obsession — to create moments that live forever in the memories of Lucknow's most discerning crowd. We bridge the gap between white-glove luxury and the raw, pulsating energy of underground nightlife culture.</p>
+        <p class="text-white/50 leading-relaxed mb-8">Based in the vibrant heart of <span class="text-purple-400 font-semibold">Gomti Nagar</span>, we are not just event planners — we are experience architects, scene curators, and vibe engineers who turn your vision into an unforgettable reality.</p>
+        <div class="flex flex-wrap gap-3">
+          <span class="glass px-4 py-2 rounded-full text-sm text-purple-300 border border-purple-500/20">✦ Luxury Events</span>
+          <span class="glass px-4 py-2 rounded-full text-sm text-blue-300 border border-blue-500/20">✦ Club Nights</span>
+          <span class="glass px-4 py-2 rounded-full text-sm text-pink-300 border border-pink-500/20">✦ Artist Booking</span>
+          <span class="glass px-4 py-2 rounded-full text-sm text-orange-300 border border-orange-500/20">✦ Brand Activations</span>
+        </div>
+      </div>
+      <div class="reveal-right relative">
+        <div class="glass-strong rounded-3xl p-7 glow-purple">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="glass rounded-2xl p-5 card-hover"><div class="text-3xl mb-2">🎪</div><div class="font-bold">Corporate Galas</div><div class="text-white/40 text-xs mt-1">Black-tie excellence</div></div>
+            <div class="glass rounded-2xl p-5 card-hover" style="background:rgba(168,85,247,0.1)"><div class="text-3xl mb-2">🌃</div><div class="font-bold">Club Nights</div><div class="text-white/40 text-xs mt-1">Immersive experiences</div></div>
+            <div class="glass rounded-2xl p-5 card-hover" style="background:rgba(59,130,246,0.1)"><div class="text-3xl mb-2">🏙️</div><div class="font-bold">Terrace Parties</div><div class="text-white/40 text-xs mt-1">Sky-high vibes</div></div>
+            <div class="glass rounded-2xl p-5 card-hover"><div class="text-3xl mb-2">🎤</div><div class="font-bold">Artist Mgmt</div><div class="text-white/40 text-xs mt-1">Local to global</div></div>
+          </div>
+          <div class="mt-4 p-4 rounded-2xl text-center shimmer" style="background:linear-gradient(135deg,rgba(168,85,247,0.12),rgba(59,130,246,0.12))">
+            <div class="text-white/50 text-sm">Trusted by Lucknow's elite since</div>
+            <div class="text-2xl font-black grad-text">2020</div>
+          </div>
+        </div>
+        <div class="absolute -top-4 -right-4 glass-strong px-4 py-3 rounded-2xl text-center glow-pink" style="border-color:rgba(236,72,153,0.3)">
+          <div class="text-xl font-black text-pink-400">4.9</div>
+          <div class="text-xs text-white/40">Rating</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ③ SERVICES -->
+<section id="services" class="py-24 relative">
+  <div class="absolute inset-0 pointer-events-none opacity-5" style="background:radial-gradient(ellipse at 50% 50%,#a855f7,transparent 70%)"></div>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <div class="flex items-center justify-center gap-2 text-purple-400 text-xs font-bold tracking-[0.2em] uppercase mb-4"><div class="w-8 h-px bg-purple-500"></div>What We Do<div class="w-8 h-px bg-purple-500"></div></div>
+      <h2 class="text-4xl md:text-6xl font-black">Our <span class="grad-text">Core Services</span></h2>
+      <p class="text-white/50 mt-3 text-lg max-w-xl mx-auto">Every service engineered to deliver maximum impact.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass-strong rounded-3xl p-8 card-hover reveal group" style="border-color:rgba(168,85,247,0.3)">
+        <div class="w-14 h-14 rounded-2xl mb-6 flex items-center justify-center text-2xl" style="background:linear-gradient(135deg,rgba(168,85,247,0.3),rgba(59,130,246,0.3))">🎊</div>
+        <h3 class="text-2xl font-black mb-3">Corporate Galas</h3>
+        <p class="text-white/60 leading-relaxed mb-5">From intimate board dinners to large-scale award ceremonies — we craft events that command attention and leave lasting impressions on every guest, client, and partner.</p>
+        <ul class="space-y-2 text-sm text-white/50 mb-5">
+          <li class="flex items-center gap-2"><span class="text-purple-400">✦</span> Venue sourcing & décor</li>
+          <li class="flex items-center gap-2"><span class="text-purple-400">✦</span> Catering coordination</li>
+          <li class="flex items-center gap-2"><span class="text-purple-400">✦</span> AV & production setup</li>
+          <li class="flex items-center gap-2"><span class="text-purple-400">✦</span> Guest management</li>
+        </ul>
+        <a href="#contact" class="inline-flex items-center gap-2 text-purple-400 font-semibold text-sm group-hover:gap-3 transition-all">Learn More →</a>
+      </div>
+      <div class="glass-strong rounded-3xl p-8 card-hover reveal group" style="border-color:rgba(59,130,246,0.3)">
+        <div class="w-14 h-14 rounded-2xl mb-6 flex items-center justify-center text-2xl" style="background:linear-gradient(135deg,rgba(59,130,246,0.3),rgba(236,72,153,0.3))">🎛️</div>
+        <h3 class="text-2xl font-black mb-3">Themed Club Nights</h3>
+        <p class="text-white/60 leading-relaxed mb-5">High-concept nightlife experiences that blur the line between art and party. From neon-soaked rave nights to luxury speakeasy themes — we set the scene and own the energy.</p>
+        <ul class="space-y-2 text-sm text-white/50 mb-5">
+          <li class="flex items-center gap-2"><span class="text-blue-400">✦</span> Concept & theme design</li>
+          <li class="flex items-center gap-2"><span class="text-blue-400">✦</span> DJ & performer booking</li>
+          <li class="flex items-center gap-2"><span class="text-blue-400">✦</span> Lighting & VFX direction</li>
+          <li class="flex items-center gap-2"><span class="text-blue-400">✦</span> Crowd & entry management</li>
+        </ul>
+        <a href="#contact" class="inline-flex items-center gap-2 text-blue-400 font-semibold text-sm group-hover:gap-3 transition-all">Learn More →</a>
+      </div>
+      <div class="glass-strong rounded-3xl p-8 card-hover reveal group" style="border-color:rgba(236,72,153,0.3)">
+        <div class="w-14 h-14 rounded-2xl mb-6 flex items-center justify-center text-2xl" style="background:linear-gradient(135deg,rgba(236,72,153,0.3),rgba(249,115,22,0.3))">🌇</div>
+        <h3 class="text-2xl font-black mb-3">Private Terrace Parties</h3>
+        <p class="text-white/60 leading-relaxed mb-5">Curated sky-high celebrations above the Gomti Nagar skyline. Intimate gatherings of 20 to exclusive soirées of 500 — we bring the rooftop experience to a whole new level of luxury.</p>
+        <ul class="space-y-2 text-sm text-white/50 mb-5">
+          <li class="flex items-center gap-2"><span class="text-pink-400">✦</span> Rooftop venue curation</li>
+          <li class="flex items-center gap-2"><span class="text-pink-400">✦</span> Sunset to sunrise coverage</li>
+          <li class="flex items-center gap-2"><span class="text-pink-400">✦</span> Premium bar setup</li>
+          <li class="flex items-center gap-2"><span class="text-pink-400">✦</span> Photography & memory capture</li>
+        </ul>
+        <a href="#contact" class="inline-flex items-center gap-2 text-pink-400 font-semibold text-sm group-hover:gap-3 transition-all">Learn More →</a>
+      </div>
+      <div class="glass-strong rounded-3xl p-8 card-hover reveal group" style="border-color:rgba(249,115,22,0.3)">
+        <div class="w-14 h-14 rounded-2xl mb-6 flex items-center justify-center text-2xl" style="background:linear-gradient(135deg,rgba(249,115,22,0.3),rgba(168,85,247,0.3))">🎤</div>
+        <h3 class="text-2xl font-black mb-3">Artist Management</h3>
+        <p class="text-white/60 leading-relaxed mb-5">We represent Lucknow's hottest emerging talent alongside nationally acclaimed artists. From contract negotiations to stage presence — we handle everything end to end.</p>
+        <ul class="space-y-2 text-sm text-white/50 mb-5">
+          <li class="flex items-center gap-2"><span class="text-orange-400">✦</span> Talent scouting & booking</li>
+          <li class="flex items-center gap-2"><span class="text-orange-400">✦</span> Contract & rider management</li>
+          <li class="flex items-center gap-2"><span class="text-orange-400">✦</span> Stage & sound production</li>
+          <li class="flex items-center gap-2"><span class="text-orange-400">✦</span> Social media promotion</li>
+        </ul>
+        <a href="#contact" class="inline-flex items-center gap-2 text-orange-400 font-semibold text-sm group-hover:gap-3 transition-all">Learn More →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ④ GOMTI NAGAR EXCLUSIVE -->
+<section id="gomtinagar" class="py-24 relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(135deg,rgba(168,85,247,0.05),rgba(5,5,8,1) 50%,rgba(59,130,246,0.05))"></div>
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div class="text-center mb-14 reveal">
+      <div class="flex items-center justify-center gap-2 text-orange-400 text-xs font-bold tracking-[0.2em] uppercase mb-4"><div class="w-8 h-px bg-orange-500"></div>Local Dominance<div class="w-8 h-px bg-orange-500"></div></div>
+      <h2 class="text-4xl md:text-6xl font-black">The <span class="grad-text-orange">Gomti Nagar</span><br/>Exclusive</h2>
+      <p class="text-white/50 mt-4 text-lg max-w-2xl mx-auto">Our exclusive venue partnerships give your event access that money alone can't buy.</p>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 mb-10">
+      <div class="glass-strong rounded-3xl p-7 card-hover reveal text-center" style="border-color:rgba(249,115,22,0.25)">
+        <div class="text-5xl mb-4">🏛️</div>
+        <h3 class="font-black text-xl mb-2">Premium Banquet Halls</h3>
+        <p class="text-white/50 text-sm mb-4">Exclusive access to Lucknow's most sought-after indoor venues with state-of-the-art facilities and seating for 50–2000+.</p>
+        <div class="inline-block px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(249,115,22,0.15);color:#fb923c">10+ Venue Partners</div>
+      </div>
+      <div class="glass-strong rounded-3xl p-7 card-hover reveal text-center" style="border-color:rgba(168,85,247,0.25)">
+        <div class="text-5xl mb-4">🌉</div>
+        <h3 class="font-black text-xl mb-2">Rooftop Venues</h3>
+        <p class="text-white/50 text-sm mb-4">The most coveted open-air spaces overlooking the city skyline, available exclusively through our established network.</p>
+        <div class="inline-block px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(168,85,247,0.15);color:#c084fc">6 Rooftop Spaces</div>
+      </div>
+      <div class="glass-strong rounded-3xl p-7 card-hover reveal text-center" style="border-color:rgba(59,130,246,0.25)">
+        <div class="text-5xl mb-4">🎭</div>
+        <h3 class="font-black text-xl mb-2">Club & Lounge Spaces</h3>
+        <p class="text-white/50 text-sm mb-4">First access to Lucknow's finest clubs and lounges for private buy-outs, brand activations, and exclusive nights.</p>
+        <div class="inline-block px-3 py-1 rounded-full text-xs font-semibold" style="background:rgba(59,130,246,0.15);color:#60a5fa">8+ Club Partners</div>
+      </div>
+    </div>
+    <div class="glass-strong rounded-3xl p-8 md:p-10 reveal" style="background:linear-gradient(135deg,rgba(168,85,247,0.08),rgba(249,115,22,0.08));border-color:rgba(168,85,247,0.2)">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+        <div>
+          <h3 class="text-2xl md:text-3xl font-black mb-2">Lucknow's Most Trusted Event Brand</h3>
+          <p class="text-white/60 max-w-xl">From the iconic Hazratganj stretch to the premium avenues of Gomti Nagar — when it comes to nightlife, one name resonates across the city.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-6 shrink-0 text-center">
+          <div><div class="text-3xl font-black grad-text">5+</div><div class="text-white/40 text-xs mt-1">Years Active</div></div>
+          <div><div class="text-3xl font-black grad-text-orange">24+</div><div class="text-white/40 text-xs mt-1">Venue Partners</div></div>
+          <div><div class="text-3xl font-black" style="background:linear-gradient(135deg,#ec4899,#f97316);-webkit-background-clip:text;-webkit-text-fill-color:transparent">100%</div><div class="text-white/40 text-xs mt-1">Client Repeat</div></div>
+          <div><div class="text-3xl font-black grad-text">50+</div><div class="text-white/40 text-xs mt-1">Artist Roster</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ PORTFOLIO -->
+<section id="portfolio" class="py-24">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <div class="flex items-center justify-center gap-2 text-blue-400 text-xs font-bold tracking-[0.2em] uppercase mb-4"><div class="w-8 h-px bg-blue-500"></div>Past Experiences<div class="w-8 h-px bg-blue-500"></div></div>
+      <h2 class="text-4xl md:text-6xl font-black">Our <span class="grad-text">Portfolio</span></h2>
+      <p class="text-white/50 mt-3 text-lg">A glimpse into the moments we've crafted.</p>
+    </div>
+    <!-- Mobile: stacked | Desktop: bento grid -->
+    <div class="reveal grid gap-4" style="grid-template-columns:repeat(4,1fr);grid-template-rows:auto">
+      <!-- Large bento item -->
+      <div class="card-hover glass-strong rounded-3xl relative overflow-hidden" style="grid-column:span 4;height:300px;background:linear-gradient(135deg,rgba(168,85,247,0.15),rgba(59,130,246,0.15))">
+        <div class="absolute inset-0 flex items-center justify-center text-9xl pointer-events-none select-none" style="opacity:0.06">🎊</div>
+        <div class="absolute inset-0 p-7 flex flex-col justify-end" style="background:linear-gradient(to top,rgba(5,5,8,0.9),transparent 60%)">
+          <span class="text-xs font-bold text-purple-300 tracking-[0.2em] uppercase">Corporate Gala · 2024</span>
+          <h3 class="text-2xl sm:text-3xl font-black mt-1">The Grand Nawabi Night</h3>
+          <p class="text-white/50 text-sm mt-1">500+ guests · Hyatt Regency Lucknow · Black-tie spectacular</p>
+        </div>
+        <div class="absolute top-5 right-5 glass px-3 py-1 rounded-lg text-xs text-purple-300">SOLD OUT</div>
+      </div>
+      <!-- Row 2 -->
+      <div class="card-hover glass-strong rounded-3xl relative overflow-hidden" style="grid-column:span 2;height:220px;background:linear-gradient(135deg,rgba(236,72,153,0.15),rgba(249,115,22,0.12))">
+        <div class="absolute inset-0 flex items-center justify-center text-7xl pointer-events-none select-none" style="opacity:0.07">🌃</div>
+        <div class="absolute inset-0 p-6 flex flex-col justify-end" style="background:linear-gradient(to top,rgba(5,5,8,0.88),transparent 60%)">
+          <span class="text-xs font-bold text-pink-300 tracking-widest uppercase">Club Night</span>
+          <h3 class="text-xl font-black mt-0.5">Neon Odyssey</h3>
+          <p class="text-white/50 text-sm">1200 guests · 3 DJs</p>
+        </div>
+      </div>
+      <div class="card-hover glass-strong rounded-3xl relative overflow-hidden" style="grid-column:span 2;height:220px;background:linear-gradient(135deg,rgba(59,130,246,0.15),rgba(168,85,247,0.12))">
+        <div class="absolute inset-0 flex items-center justify-center text-7xl pointer-events-none select-none" style="opacity:0.07">🌇</div>
+        <div class="absolute inset-0 p-6 flex flex-col justify-end" style="background:linear-gradient(to top,rgba(5,5,8,0.88),transparent 60%)">
+          <span class="text-xs font-bold text-blue-300 tracking-widest uppercase">Terrace Party</span>
+          <h3 class="text-xl font-black mt-0.5">Skyline Sessions</h3>
+          <p class="text-white/50 text-sm">200 guests · Rooftop</p>
+        </div>
+      </div>
+      <!-- Row 3 -->
+      <div class="card-hover glass-strong rounded-3xl relative overflow-hidden" style="grid-column:span 2;height:200px;background:linear-gradient(135deg,rgba(249,115,22,0.12),rgba(168,85,247,0.12))">
+        <div class="absolute inset-0 flex items-center justify-center text-7xl pointer-events-none select-none" style="opacity:0.07">🎤</div>
+        <div class="absolute inset-0 p-6 flex flex-col justify-end" style="background:linear-gradient(to top,rgba(5,5,8,0.88),transparent 60%)">
+          <span class="text-xs font-bold text-orange-300 tracking-widest uppercase">Artist Night</span>
+          <h3 class="text-xl font-black mt-0.5">LKO Rap Showcase</h3>
+          <p class="text-white/50 text-sm">8 artists · 800 crowd</p>
+        </div>
+      </div>
+      <div class="card-hover glass-strong rounded-3xl relative overflow-hidden" style="grid-column:span 2;height:200px;background:linear-gradient(135deg,rgba(168,85,247,0.1),rgba(236,72,153,0.1),rgba(249,115,22,0.1))">
+        <div class="absolute inset-0 flex items-center justify-center text-7xl pointer-events-none select-none" style="opacity:0.07">🎪</div>
+        <div class="absolute inset-0 p-6 flex flex-col justify-end" style="background:linear-gradient(to top,rgba(5,5,8,0.88),transparent 60%)">
+          <span class="text-xs font-bold text-purple-300 tracking-widest uppercase">Brand Collab</span>
+          <h3 class="text-xl font-black mt-0.5">Alchemy Festival 2024</h3>
+          <p class="text-white/50 text-sm">5000+ · 3 days · Multi-stage</p>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-8 reveal">
+      <a href="#contact" class="glass px-8 py-3 rounded-full border border-white/10 text-white/70 hover:border-purple-500/40 hover:text-white transition-all font-medium inline-block">Work With Us →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ PROCESS -->
+<section id="process" class="py-24 relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 50% 0%,rgba(168,85,247,0.07),transparent 70%)"></div>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <div class="flex items-center justify-center gap-2 text-pink-400 text-xs font-bold tracking-[0.2em] uppercase mb-4"><div class="w-8 h-px bg-pink-500"></div>How We Work<div class="w-8 h-px bg-pink-500"></div></div>
+      <h2 class="text-4xl md:text-6xl font-black">The <span class="grad-text">Process</span></h2>
+      <p class="text-white/50 mt-3 text-lg">From first call to final curtain — seamlessly executed.</p>
+    </div>
+    <div class="relative">
+      <div class="hidden md:block absolute top-[3.8rem] left-[16%] right-[16%] h-px" style="background:linear-gradient(90deg,transparent,rgba(168,85,247,0.5) 20%,rgba(59,130,246,0.5) 50%,rgba(236,72,153,0.5) 80%,transparent)"></div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative z-10">
+        <div class="reveal glass-strong rounded-3xl p-7 text-center card-hover" style="border-color:rgba(168,85,247,0.3)">
+          <div class="w-16 h-16 rounded-full animated-grad mx-auto flex items-center justify-center text-2xl mb-5 glow-purple">💬</div>
+          <div class="text-xs text-purple-400 font-bold tracking-[0.15em] uppercase mb-1">Step 01</div>
+          <h3 class="text-xl font-black mb-3">Consultation</h3>
+          <p class="text-white/50 text-sm leading-relaxed">We deep-dive into your vision, audience, budget, and dreams. No templates — every event starts from a blank canvas.</p>
+        </div>
+        <div class="reveal glass-strong rounded-3xl p-7 text-center card-hover" style="border-color:rgba(59,130,246,0.3);transition-delay:0.12s">
+          <div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center text-2xl mb-5 glow-blue" style="background:linear-gradient(135deg,#3b82f6,#a855f7)">🎨</div>
+          <div class="text-xs text-blue-400 font-bold tracking-[0.15em] uppercase mb-1">Step 02</div>
+          <h3 class="text-xl font-black mb-3">Curation</h3>
+          <p class="text-white/50 text-sm leading-relaxed">Our creative team crafts the perfect blueprint — venue, theme, entertainment, and ambience — every single detail considered.</p>
+        </div>
+        <div class="reveal glass-strong rounded-3xl p-7 text-center card-hover" style="border-color:rgba(236,72,153,0.3);transition-delay:0.24s">
+          <div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center text-2xl mb-5 glow-pink" style="background:linear-gradient(135deg,#ec4899,#f97316)">⚙️</div>
+          <div class="text-xs text-pink-400 font-bold tracking-[0.15em] uppercase mb-1">Step 03</div>
+          <h3 class="text-xl font-black mb-3">Coordination</h3>
+          <p class="text-white/50 text-sm leading-relaxed">Every vendor, every minute, every contingency — orchestrated with precision so you never have to stress about a single thing.</p>
+        </div>
+        <div class="reveal glass-strong rounded-3xl p-7 text-center card-hover" style="border-color:rgba(249,115,22,0.3);transition-delay:0.36s">
+          <div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center text-2xl mb-5" style="background:linear-gradient(135deg,#f97316,#a855f7);box-shadow:0 0 30px rgba(249,115,22,0.3)">🎉</div>
+          <div class="text-xs text-orange-400 font-bold tracking-[0.15em] uppercase mb-1">Step 04</div>
+          <h3 class="text-xl font-black mb-3">Celebration</h3>
+          <p class="text-white/50 text-sm leading-relaxed">You arrive as a guest at your own event. We handle the floor — you soak in every magical moment we created together.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑦ TESTIMONIALS -->
+<section id="testimonials" class="py-24 relative overflow-hidden">
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse at 80% 50%,rgba(59,130,246,0.05),transparent 60%)"></div>
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14 reveal">
+      <div class="flex items-center justify-center gap-2 text-purple-400 text-xs font-bold tracking-[0.2em] uppercase mb-4"><div class="w-8 h-px bg-purple-500"></div>Client Love<div class="w-8 h-px bg-purple-500"></div></div>
+      <h2 class="text-4xl md:text-6xl font-black">What They <span class="grad-text">Say</span></h2>
+    </div>
+    <div class="relative slider-outer reveal">
+      <div id="sliderTrack" class="slider-track">
+        <div class="glass-strong rounded-3xl p-8 shrink-0 w-80 md:w-96 card-hover" style="border-color:rgba(168,85,247,0.2)">
+          <div class="text-yellow-400 text-xl mb-4">★★★★★</div>
+          <p class="text-white/80 leading-relaxed mb-6 italic text-sm">"The Creative Connect transformed our corporate annual day into something we still talk about. The level of detail, the lighting, the performances — absolutely world-class. Lucknow has never seen anything like it."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-black text-xs shrink-0" style="background:linear-gradient(135deg,#a855f7,#3b82f6)">RK</div>
+            <div><div class="font-bold text-sm">Rahul Kapoor</div><div class="text-white/40 text-xs">CEO, KapTech Solutions</div></div>
+          </div>
+        </div>
+        <div class="glass-strong rounded-3xl p-8 shrink-0 w-80 md:w-96 card-hover" style="border-color:rgba(59,130,246,0.2)">
+          <div class="text-yellow-400 text-xl mb-4">★★★★★</div>
+          <p class="text-white/80 leading-relaxed mb-6 italic text-sm">"Booked them for my 30th birthday terrace party — they created an entire galaxy theme on the rooftop! My guests were absolutely stunned. Worth every penny and so much more."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-black text-xs shrink-0" style="background:linear-gradient(135deg,#3b82f6,#ec4899)">PS</div>
+            <div><div class="font-bold text-sm">Priya Saxena</div><div class="text-white/40 text-xs">Influencer & Creator</div></div>
+          </div>
+        </div>
+        <div class="glass-strong rounded-3xl p-8 shrink-0 w-80 md:w-96 card-hover" style="border-color:rgba(236,72,153,0.2)">
+          <div class="text-yellow-400 text-xl mb-4">★★★★★</div>
+          <p class="text-white/80 leading-relaxed mb-6 italic text-sm">"Getting management support from The Creative Connect has been career-changing. They got me bookings at venues I didn't even dream of. Genuinely invested in every artist's growth."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-black text-xs shrink-0" style="background:linear-gradient(135deg,#ec4899,#f97316)">AV</div>
+            <div><div class="font-bold text-sm">DJ Aarav V.</div><div class="text-white/40 text-xs">Emerging Artist, Lucknow</div></div>
+          </div>
+        </div>
+        <div class="glass-strong rounded-3xl p-8 shrink-0 w-80 md:w-96 card-hover" style="border-color:rgba(249,115,22,0.2)">
+          <div class="text-yellow-400 text-xl mb-4">★★★★★</div>
+          <p class="text-white/80 leading-relaxed mb-6 italic text-sm">"We hosted our product launch with them — 300 guests, live DJ, curated menu — completely flawless. Not a single hiccup. Our store bookings went up 40% after the event. Incredible ROI."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-black text-xs shrink-0" style="background:linear-gradient(135deg,#f97316,#a855f7)">NM</div>
+            <div><div class="font-bold text-sm">Neha Mishra</div><div class="text-white/40 text-xs">Co-Founder, StyleHub LKO</div></div>
+          </div>
+        </div>
+        <div class="glass-strong rounded-3xl p-8 shrink-0 w-80 md:w-96 card-hover" style="border-color:rgba(168,85,247,0.2)">
+          <div class="text-yellow-400 text-xl mb-4">★★★★★</div>
+          <p class="text-white/80 leading-relaxed mb-6 italic text-sm">"The themed club night they organized last Diwali was legendary. People are still talking months later. They truly understand what Lucknow's nightlife scene has been missing all these years."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-black text-xs shrink-0" style="background:linear-gradient(135deg,#a855f7,#ec4899)">VT</div>
+            <div><div class="font-bold text-sm">Vikram Tiwari</div><div class="text-white/40 text-xs">Club Owner, Gomti Nagar</div></div>
+          </div>
+        </div>
+      </div>
+      <button onclick="slidePrev()" class="hidden md:flex absolute -left-5 top-1/2 -translate-y-1/2 w-11 h-11 glass-strong rounded-full items-center justify-center hover:border-purple-500/40 transition-colors text-xl z-10">‹</button>
+      <button onclick="slideNext()" class="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 w-11 h-11 glass-strong rounded-full items-center justify-center hover:border-purple-500/40 transition-colors text-xl z-10">›</button>
+    </div>
+    <div id="sliderDots" class="flex justify-center gap-2 mt-8">
+      <button onclick="goToSlide(0)" class="dot" style="width:20px;background:#a855f7"></button>
+      <button onclick="goToSlide(1)" class="dot w-2" style="background:rgba(255,255,255,0.2)"></button>
+      <button onclick="goToSlide(2)" class="dot w-2" style="background:rgba(255,255,255,0.2)"></button>
+      <button onclick="goToSlide(3)" class="dot w-2" style="background:rgba(255,255,255,0.2)"></button>
+      <button onclick="goToSlide(4)" class="dot w-2" style="background:rgba(255,255,255,0.2)"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ⑧ CONTACT -->
+<section id="contact" class="py-24 relative overflow-hidden">
+  <div class="orb1 absolute top-1/2 left-1/4 w-96 h-96 rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(168,85,247,0.15),transparent);filter:blur(80px)"></div>
+  <div class="orb2 absolute bottom-0 right-1/4 w-64 h-64 rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(59,130,246,0.12),transparent);filter:blur(60px)"></div>
+  <div class="max-w-6xl mx-auto px-6 relative z-10">
+    <div class="text-center mb-14 reveal">
+      <div class="flex items-center justify-center gap-2 text-purple-400 text-xs font-bold tracking-[0.2em] uppercase mb-4"><div class="w-8 h-px bg-purple-500"></div>Get In Touch<div class="w-8 h-px bg-purple-500"></div></div>
+      <h2 class="text-4xl md:text-6xl font-black mb-3">Let's <span class="grad-text">Collab</span></h2>
+      <p class="text-white/50 text-lg">Ready to create something legendary? Let's talk.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8 items-start">
+      <div class="reveal-left space-y-5">
+        <div class="glass-strong rounded-3xl p-8" style="border-color:rgba(168,85,247,0.2)">
+          <h3 class="text-xl font-black mb-6 grad-text">Direct Contact</h3>
+          <div class="space-y-5">
+            <a href="tel:+919511115761" class="flex items-center gap-4 group">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0" style="background:linear-gradient(135deg,rgba(168,85,247,0.3),rgba(59,130,246,0.3))">📞</div>
+              <div>
+                <div class="text-xs text-white/40 uppercase tracking-widest mb-0.5">Phone / WhatsApp</div>
+                <div class="font-black text-xl group-hover:text-purple-400 transition-colors">+91-9511115761</div>
+              </div>
+            </a>
+            <a href="mailto:hello@thecreativeconnect.in" class="flex items-center gap-4 group">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0" style="background:linear-gradient(135deg,rgba(236,72,153,0.3),rgba(249,115,22,0.3))">✉️</div>
+              <div>
+                <div class="text-xs text-white/40 uppercase tracking-widest mb-0.5">Email</div>
+                <div class="font-semibold group-hover:text-pink-400 transition-colors">hello@thecreativeconnect.in</div>
+              </div>
+            </a>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-xl shrink-0" style="background:linear-gradient(135deg,rgba(249,115,22,0.3),rgba(168,85,247,0.3))">📍</div>
+              <div>
+                <div class="text-xs text-white/40 uppercase tracking-widest mb-0.5">Location</div>
+                <div class="font-semibold">Gomti Nagar, Lucknow, UP</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="glass-strong rounded-3xl p-6" style="border-color:rgba(59,130,246,0.2)">
+          <h3 class="font-black mb-4 text-lg">Follow The Vibe</h3>
+          <div class="flex flex-wrap gap-3">
+            <a href="#" class="flex items-center gap-2 glass px-4 py-2 rounded-xl text-sm border border-white/5 hover:border-pink-500/40 hover:text-pink-400 transition-all">📸 Instagram</a>
+            <a href="#" class="flex items-center gap-2 glass px-4 py-2 rounded-xl text-sm border border-white/5 hover:border-sky-500/40 hover:text-sky-400 transition-all">🐦 Twitter/X</a>
+            <a href="#" class="flex items-center gap-2 glass px-4 py-2 rounded-xl text-sm border border-white/5 hover:border-blue-600/40 hover:text-blue-500 transition-all">👥 Facebook</a>
+            <a href="#" class="flex items-center gap-2 glass px-4 py-2 rounded-xl text-sm border border-white/5 hover:border-red-500/40 hover:text-red-400 transition-all">▶️ YouTube</a>
+            <a href="https://wa.me/919511115761" class="flex items-center gap-2 glass px-4 py-2 rounded-xl text-sm border border-white/5 hover:border-green-500/40 hover:text-green-400 transition-all">💬 WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="glass-strong rounded-3xl p-8" style="border-color:rgba(168,85,247,0.2)">
+          <h3 class="text-xl font-black mb-6">Send Us A Message</h3>
+          <form onsubmit="handleSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="text-xs text-white/50 uppercase tracking-widest mb-2 block">Name</label>
+                <input type="text" placeholder="Your Name" class="w-full px-4 py-3 rounded-xl text-sm" required />
+              </div>
+              <div>
+                <label class="text-xs text-white/50 uppercase tracking-widest mb-2 block">Phone</label>
+                <input type="tel" placeholder="+91 XXXXX XXXXX" class="w-full px-4 py-3 rounded-xl text-sm" />
+              </div>
+            </div>
+            <div>
+              <label class="text-xs text-white/50 uppercase tracking-widest mb-2 block">Email</label>
+              <input type="email" placeholder="your@email.com" class="w-full px-4 py-3 rounded-xl text-sm" required />
+            </div>
+            <div>
+              <label class="text-xs text-white/50 uppercase tracking-widest mb-2 block">Event Type</label>
+              <select class="w-full px-4 py-3 rounded-xl text-sm">
+                <option value="">Select Event Type</option>
+                <option value="gala">Corporate Gala</option>
+                <option value="club">Themed Club Night</option>
+                <option value="terrace">Private Terrace Party</option>
+                <option value="artist">Artist Management</option>
+                <option value="other">Something Else</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-white/50 uppercase tracking-widest mb-2 block">Tell Us Your Vision</label>
+              <textarea rows="4" placeholder="Describe your dream event..." class="w-full px-4 py-3 rounded-xl text-sm resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full py-4 rounded-2xl animated-grad text-white font-bold text-lg glow-purple hover:opacity-90 transition-opacity">
+              Send Message ✦
+            </button>
+          </form>
+          <div id="successMsg" class="hidden mt-4 p-4 rounded-xl text-center text-green-400 font-semibold" style="background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.2)">
+            🎉 Message sent! We'll be in touch within 24 hours.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative py-12 overflow-hidden" style="border-top:1px solid rgba(255,255,255,0.05)">
+  <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(0deg,rgba(168,85,247,0.03),transparent)"></div>
+  <div class="max-w-7xl mx-auto px-6 relative z-10">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-8">
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-9 h-9 rounded-xl animated-grad flex items-center justify-center font-black text-white text-sm shrink-0">TC</div>
+          <span class="font-black text-xl">The Creative <span class="grad-text">Connect</span></span>
+        </div>
+        <p class="text-white/40 text-sm">Redefining Lucknow's Nightlife · Gomti Nagar, LKO</p>
+      </div>
+      <div class="text-center">
+        <div class="text-white/30 text-xs uppercase tracking-widest mb-1">Call / WhatsApp</div>
+        <a href="tel:+919511115761" class="text-2xl font-black grad-text hover:opacity-80 transition-opacity block">+91-9511115761</a>
+      </div>
+      <div class="flex gap-3">
+        <a href="#" class="w-10 h-10 glass rounded-xl flex items-center justify-center border border-white/5 hover:border-pink-500/40 hover:text-pink-400 transition-all text-base">📸</a>
+        <a href="#" class="w-10 h-10 glass rounded-xl flex items-center justify-center border border-white/5 hover:border-sky-500/40 hover:text-sky-400 transition-all text-base">🐦</a>
+        <a href="#" class="w-10 h-10 glass rounded-xl flex items-center justify-center border border-white/5 hover:border-blue-600/40 hover:text-blue-500 transition-all text-base">👥</a>
+        <a href="https://wa.me/919511115761" class="w-10 h-10 glass rounded-xl flex items-center justify-center border border-white/5 hover:border-green-500/40 hover:text-green-400 transition-all text-base">💬</a>
+      </div>
+    </div>
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-white/30 text-sm pt-6" style="border-top:1px solid rgba(255,255,255,0.05)">
+      <span>© 2025 The Creative Connect. All rights reserved.</span>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-white/60 transition-colors">Privacy</a>
+        <a href="#" class="hover:text-white/60 transition-colors">Terms</a>
+        <a href="#contact" class="hover:text-white/60 transition-colors">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const h = a.getAttribute('href');
+      if(h && h !== '#') { e.preventDefault(); document.querySelector(h)?.scrollIntoView({behavior:'smooth'}); }
+    });
+  });
+
+  // Mobile menu
+  function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+
+  // Close mobile menu on outside click
+  document.addEventListener('click', e => {
+    const menu = document.getElementById('mobileMenu');
+    if(menu.classList.contains('open') && !menu.contains(e.target) && !e.target.closest('button[onclick="toggleMenu()"]')) {
+      menu.classList.remove('open');
+    }
+  });
+
+  // Testimonial slider
+  let cur = 0;
+  const total = 5;
+  function getStep() { return window.innerWidth < 768 ? 80 + 24 + 224 : 96 + 24 + 288; }
+  // use card widths: w-80 = 320px, md:w-96 = 384px
+  function getCardStep() {
+    const w = window.innerWidth;
+    return (w < 768 ? 320 : 384) + 24;
+  }
+
+  function updateSlider() {
+    document.getElementById('sliderTrack').style.transform = `translateX(-${cur * getCardStep()}px)`;
+    document.querySelectorAll('.dot').forEach((d,i) => {
+      d.style.background = i===cur ? '#a855f7' : 'rgba(255,255,255,0.2)';
+      d.style.width = i===cur ? '20px' : '8px';
+    });
+  }
+  function slideNext() { cur=(cur+1)%total; updateSlider(); }
+  function slidePrev() { cur=(cur-1+total)%total; updateSlider(); }
+  function goToSlide(i) { cur=i; updateSlider(); }
+  setInterval(slideNext, 4500);
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const msg = document.getElementById('successMsg');
+    msg.classList.remove('hidden');
+    e.target.reset();
+    setTimeout(() => msg.classList.add('hidden'), 6000);
+  }
+</script>
+</body>
+</html>
